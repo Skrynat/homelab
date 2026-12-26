@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "updated": "2026-12-26T18:49:11.223120+00:00",
+  "tests": 473,
+  "successful": 472,
+  "models_finished": [
+    "Gemma-4-26B-A4B-IT--gemma-4-26B-A4B-it-UD-Q4_K_M-f81890ad",
+    "Gemma-4-26B-A4B-IT-QAT--gemma-4-26B-A4B-it-qat-UD-Q4_K_XL-a52a0aad",
+    "Gemma-4-31B-IT--gemma-4-31B-it-Q4_K_M-c45309ae",
+    "Magistral-Small-1.2-24B--Magistral-Small-2509-Q4_K_M-c92e217b",
+    "Mistral-Small-3.2-24B--Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M-f5b3a1f5",
+    "Nemotron-3-Nano-30B-A3B--Nemotron-3-Nano-30B-A3B-Q4_K_M-0a0b291b",
+    "Qwen3.6-35B-A3B--Qwen3.6-35B-A3B-UD-Q4_K_M-d41a0714"
+  ]
+}

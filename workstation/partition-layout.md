@@ -1,5 +1,7 @@
 # Partition Layout
 
+> **Historical snapshot (November 2026):** CachyOS was installed in December. Re-inventory the disks before relying on these paths, sizes or partition assignments for changes.
+
 Verified 2026-11-21 using Arch Linux, Nobara, Linux Mint and Windows Disk Management. Five internal drives and 17 partitions. Removable BIOS USB excluded.
 
 Device names are taken from the Arch session and may change between boots. Identify partitions by physical drive model and locally recorded UUID/PARTUUID before making changes.

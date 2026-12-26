@@ -17,9 +17,12 @@ The server runs inside a Debian LXC container on a Proxmox VE host and is manage
 | Mod Loader         | Fabric        |
 | Modpack            | Homestead     |
 | vCPU Limit         | 4             |
-| Memory             | 6 GB          |
+| Memory allocation  | 10 GB         |
+| Operational status | Normally stopped |
 | Remote Management  | SSH           |
 | Console Management | tmux          |
+
+The server is available for occasional use, but is not normally running. The allocation is not evidence of continuous RAM consumption.
 
 ## Purpose
 
