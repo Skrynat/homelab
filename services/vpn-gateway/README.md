@@ -1,41 +1,28 @@
-# VPN Gateway
+# VPN / Network Gateway
 
-A dedicated Debian LXC running Tailscale as a subnet router for remote access to the homelab LAN.
+A dedicated Debian LXC on Proxmox VE provides Tailscale management access. The existing guest name and repository directory are retained; a future rename to a more general gateway name is optional.
 
-## Purpose
+## Roles and configuration
 
-The gateway provides secure remote access to internal services without exposing them directly to the public Internet.
+| Item | Documented state |
+|---|---|
+| Gateway LAN address | 192.168.50.61 |
+| Management subnet | 192.168.50.0/24 |
+| Tailscale subnet routing | Previously configured |
+| Exit-node capability | Management gateway; not the application tailnet |
+| DNS | AdGuard Home endpoint at .61; see [DNS](dns.md) |
 
-## Architecture
+A second Tailscale node runs on the general-services Debian VM (.62), authenticated to a separate tailnet for application access. It is not intended to act as an exit node. IP forwarding was enabled during service-route work; exact current advertised and approved routes remain to be verified. Access rules were still permissive during initial setup; do not treat tailnet separation as proof of least-privilege access.
 
-Remote device
-    │
-    │ Tailscale
-    ▼
-vpn-gateway LXC
-192.168.50.61
-    │
-    │ advertises 192.168.50.0/24
-    ▼
-Homelab LAN
+## Design
 
-## Configuration
+The management gateway can stay available while an application VM is restarted. The separate service-access tailnet is intended to make it possible to reach selected services without granting the equivalent of full management access.
 
-- Platform: Debian LXC on Proxmox VE
-- LAN address: 192.168.50.61
-- Advertised subnet: 192.168.50.0/24
-- IP forwarding enabled
-- Tailscale subnet routing enabled
-- Authentication keys and account-specific information are not stored in this repository
+## Verification and remaining work
 
-## Why a Dedicated LXC?
+- Confirm route advertisements, approval, exit-node settings and final ACL/grants on both tailnets.
+- Test service access from an authorized remote client and an ordinary LAN client.
+- Restrict unnecessary LAN/host exposure independently of Tailscale.
+- Document the firewall and DNS flow; keep authentication keys, account identifiers and private endpoints out of version control.
 
-Remote access is separated from application workloads so the VPN gateway can remain available when other virtual machines or services are restarted or modified.
-
-## Security
-
-This repository does not contain:
-- Tailscale authentication keys
-- private credentials
-- public IP addresses
-- account identifiers
+See [network plan](../../architecture/network-plan.md) and [private reverse proxy](../general-services/private-reverse-proxy/README.md).

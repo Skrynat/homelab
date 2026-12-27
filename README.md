@@ -1,88 +1,62 @@
-# Homelab
+# Personal Homelab — Linux, Networking & Virtualization
 
-Documentation for my Proxmox-based homelab and desktop workstation.
+A self-hosted infrastructure lab for Linux administration, networking, virtualization, service deployment and local AI experimentation. This repository documents the implementation, validation, troubleshooting and design decisions behind the lab.
 
-This repository tracks the design, setup, troubleshooting, and future plans for a small self-hosted infrastructure environment used for Linux learning, networking practice, remote administration, game hosting, and future services.
+**Last documented update:** December 26, 2026.
 
-## Goals
-
-* Learn Linux server administration
-* Practice networking and remote access
-* Host useful services locally
-* Build real troubleshooting experience
-* Document infrastructure decisions clearly
-* Maintain public-safe notes without exposing secrets
-
-## Current Architecture
+## Architecture
 
 ```text
-Proxmox Host
+LAN / internet gateway (router, DHCP)
 │
-├── LXC: Minecraft Server
-│   ├── Debian
-│   ├── Fabric Minecraft Server
-│   ├── Homestead modpack
-│   ├── 4 vCPU limit
-│   └── 10 GB RAM
+├── ThinkCentre Tiny M910q — Proxmox VE
+│   ├── Debian LXC — Minecraft (normally stopped)
+│   ├── Debian LXC — network gateway (Tailscale)
+│   ├── AdGuard Home — internal DNS
+│   └── Debian VM — general services
+│       ├── Docker: Nginx private reverse proxy
+│       ├── Docker: CouchDB / Obsidian LiveSync
+│       ├── Tailscale: separate service-access tailnet
+│       └── Motion surveillance
 │
-├── LXC: VPN / Network Services
-│   ├── Tailscale subnet router
-│   ├── Advertises 192.168.50.0/24
-│   ├── WireGuard planned for learning/fallback
-│   └── 512 MB
-│
-├── VM: General Services
-│   ├── Debian
-│   ├── Docker
-│   ├── Motion
-│   └── Nginx Proxy Manager planned
-│
-└── Future
-    ├── NAS storage mount
-    ├── PoE cameras
-    └── RTSP feeds
+└── Desktop workstation — Linux / local AI
+    ├── Intel Core i5-14600KF, 32 GB DDR5
+    ├── AMD Radeon RX 7600 (8 GB VRAM)
+    └── llama.cpp / Vulkan inference and benchmarking
 ```
 
-## Design Philosophy
+## Documentation
 
-The homelab is built around separation of responsibilities.
+| Area | Status / evidence |
+|---|---|
+| [Architecture](architecture/README.md) | Workload separation and network access design |
+| [Network plan](architecture/network-plan.md) | Address allocation, DNS and DHCP responsibilities |
+| [Gateway](services/vpn-gateway/README.md) | Tailscale subnet routing; separate service-access tailnet |
+| [AdGuard Home](services/vpn-gateway/dns.md) | Internal DNS resolution validated |
+| [General services](services/general-services/README.md) | Debian VM and Docker workloads |
+| [Nginx reverse proxy](services/general-services/private-reverse-proxy/README.md) | Internal domain routing and authenticated backend response validated |
+| [Obsidian LiveSync](services/general-services/obsidian-livesync/README.md) | CouchDB integration; further sync/recovery validation planned |
+| [Motion surveillance](services/general-services/motion-surveillance/README.md) | Previously deployed; current runtime state not rechecked |
+| [Minecraft](services/minecraft-server/README.md) | Deployed, normally stopped; 10 GB RAM allocation |
+| [Workstation](workstation/README.md) | Hardware, storage and Linux migration |
+| [Local AI benchmarks](workstation/local-ai/README.md) | 473 runs, seven models, complete measured dataset |
+| [Troubleshooting](troubleshooting/README.md) | Investigation and service-specific cases |
 
-Minecraft, VPN access, and general services are separated so that each system can be restarted, changed, or debugged without affecting everything else.
+## Design principles
 
-The VPN gateway is deployed as a dedicated LXC so remote access remains available even when other services, virtual machines, or workstations are rebooted.
+- Separate infrastructure and application workloads so maintenance can be scoped.
+- Validate changes using observable evidence rather than assuming connectivity or security.
+- Keep private services distinct from public-facing infrastructure.
+- Prefer reproducible measurements before selecting hardware or inference settings.
+- Document planned work explicitly; do not present experiments as production capabilities.
 
-## Public Safety
+## Next steps
 
-This repository does not include:
+- Finish Obsidian sync/recovery validation and document backups.
+- Review tailnet access policy, firewall rules and service reachability.
+- Evaluate persistent AI memory (Hindsight), agent orchestration and tool integration; the inference workstation and infrastructure host remain separate roles.
+- Implement monitoring, service backups and disaster-recovery exercises.
 
-* Passwords
-* SSH private keys
-* Tailscale auth keys
-* API tokens
-* Real public IP addresses
-* Sensitive domain configuration
-* Private service credentials
+## Public documentation
 
-Configuration files are documented using sanitized examples only.
-
-## Current Services
-
-| Service                 | Type        | Status  |
-| ----------------------- | ----------- | ------- |
-| Minecraft Server        | Debian LXC  | Working |
-| Tailscale Subnet Router | LXC         | Working |
-| General Services VM     | Debian VM   | Working |
-| Motion                  | Debian VM   | Working |
-| Nginx Proxy Manager     | Docker / VM | Planned |
-
-## Future Work
-
-* Add Minecraft backup strategy
-* Add Proxmox snapshots before major changes
-* Document remote administration workflow
-* Add diagrams for network layout
-* Add monitoring and uptime checks
-
-## Workstation
-
-See [Workstation documentation](workstation/README.md) for hardware, storage, bootloader and OS migration notes.
+Examples omit credentials, keys, public endpoints, personal conversations and unique machine identifiers. The original network plan already uses private RFC1918 addresses; these are retained for consistency. Full configuration backups and raw diagnostic archives belong in private storage.

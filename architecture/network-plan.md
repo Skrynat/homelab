@@ -41,12 +41,14 @@ Reserved for the Proxmox services hosted on the nodes.
 | IP            | Host             | Role                    |
 | ------------- | ---------------- | ----------------------- |
 | 192.168.50.60 | minecraft-server | Minecraft LXC           |
-| 192.168.50.61 | vpn-gateway      | Tailscale subnet router |
+| 192.168.50.61 | vpn-gateway      | Tailscale subnet router / DNS endpoint |
 | 192.168.50.62 | general-services | Docker / service VM     |
 
-### User Devices (DHCP)
+### Dynamic client pool (DHCP)
 
-`192.168.50.100 - 192.168.50.199`
+`192.168.50.100 - 192.168.50.239`
+
+The router remains the DHCP server. AdGuard Home provides DNS.
 
 Dynamic client devices.
 
@@ -58,9 +60,11 @@ Examples:
 * Tablets
 * Guest devices
 
-### IoT and Smart Devices
+### IoT and Smart Devices (planning convention)
 
 `192.168.50.200 - 192.168.50.239`
+
+This range is within the DHCP pool, not a separate VLAN or enforced security zone.
 
 Examples:
 
@@ -89,3 +93,6 @@ The VPN gateway advertises:
 `192.168.50.0/24`
 
 through Tailscale, allowing remote access to internal services without exposing them directly to the Internet.
+
+
+The general-services VM has a second Tailscale node on a separate service-access tailnet. See [gateway](../services/vpn-gateway/README.md) and [DNS](../services/vpn-gateway/dns.md). Firewall and route approval checks remain pending.

@@ -1,0 +1,786 @@
+{
+  "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 31,
+        "ncmoe": 30,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "f16",
+        "v": "f16",
+        "batch": 1024,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 260.172459,
+          "tg": 33.045192
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 248.833112,
+          "tg": 31.363374
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 238.754176,
+          "tg": 30.912226
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 225.849063,
+          "tg": 30.118718
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 216.760582,
+          "tg": 28.834545
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 204.972438,
+          "tg": 27.025211
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 31,
+        "ncmoe": 30,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 1024,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 259.29726,
+          "tg": 31.856695
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 248.584727,
+          "tg": 30.20756
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 239.955891,
+          "tg": 29.689508
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 224.413928,
+          "tg": 28.701441
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 215.374794,
+          "tg": 22.54295
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 204.565707,
+          "tg": 27.180816
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  },
+  "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 15,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "f16",
+        "v": "f16",
+        "batch": 2048,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 408.747072,
+          "tg": 43.95514
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 382.761123,
+          "tg": 35.557925
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 367.7359,
+          "tg": 31.575544
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 339.202789,
+          "tg": 21.192245
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 138.539352,
+          "tg": 15.747412
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 150.724133,
+          "tg": 12.704066
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 31,
+        "ncmoe": 17,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 2048,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 430.084384,
+          "tg": 48.764258
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 409.627811,
+          "tg": 44.885339
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 390.441399,
+          "tg": 43.608615
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 359.25987,
+          "tg": 41.796996
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 138.979005,
+          "tg": 22.614493
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 126.928814,
+          "tg": 19.037263
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  },
+  "gemma-4-31B-it-Q4_K_M.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 13,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "auto",
+        "k": "f16",
+        "v": "f16",
+        "batch": 1024,
+        "ubatch": 256,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 80.725538,
+          "tg": 4.425388
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 74.195414,
+          "tg": 3.688375
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 70.463009,
+          "tg": 3.129795
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 64.659952,
+          "tg": 2.38138
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 61.999951,
+          "tg": 1.961845
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 61.87663,
+          "tg": 1.699933
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 22,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 1024,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 121.07043,
+          "tg": 4.535394
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 111.580201,
+          "tg": 4.299795
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 54.41858,
+          "tg": 4.149325
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 33.638145,
+          "tg": 3.915351
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 42.101531,
+          "tg": 3.290553
+        },
+        {
+          "depth": 31744,
+          "status": "failed",
+          "pp": 0,
+          "tg": 0
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  },
+  "Magistral-Small-2509-Q4_K_M.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 20,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "f16",
+        "v": "f16",
+        "batch": 2048,
+        "ubatch": 256,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 142.086754,
+          "tg": 7.502124
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 132.737589,
+          "tg": 6.479633
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 115.113588,
+          "tg": 5.605846
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 108.003218,
+          "tg": 2.921135
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 50.369589,
+          "tg": 2.316199
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 75.292123,
+          "tg": 1.715636
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 21,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 1024,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 190.715066,
+          "tg": 7.134424
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 178.85068,
+          "tg": 7.310295
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 169.056644,
+          "tg": 6.673772
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 64.177861,
+          "tg": 4.644216
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 55.407846,
+          "tg": 4.08996
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 126.651034,
+          "tg": 3.238994
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  },
+  "Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 21,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "f16",
+        "v": "f16",
+        "batch": 1024,
+        "ubatch": 256,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 145.029842,
+          "tg": 7.695703
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 135.16448,
+          "tg": 6.619096
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 124.953951,
+          "tg": 4.598633
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 99.885403,
+          "tg": 2.985533
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 98.14221,
+          "tg": 2.044406
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 48.703345,
+          "tg": 1.761728
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 21,
+        "ncmoe": 0,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 1024,
+        "ubatch": 256,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 144.854437,
+          "tg": 7.158474
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 137.876898,
+          "tg": 7.308712
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 131.291059,
+          "tg": 6.682564
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 101.697587,
+          "tg": 5.611754
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 51.930096,
+          "tg": 4.098836
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 101.78335,
+          "tg": 3.245494
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  },
+  "Nemotron-3-Nano-30B-A3B-Q4_K_M.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 53,
+        "ncmoe": 52,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "auto",
+        "k": "f16",
+        "v": "f16",
+        "batch": 2048,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 168.681874,
+          "tg": 38.336915
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 165.391291,
+          "tg": 38.247916
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 163.635906,
+          "tg": 38.026685
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 159.498584,
+          "tg": 37.622425
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 159.360831,
+          "tg": 37.285789
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 156.068939,
+          "tg": 36.980908
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 53,
+        "ncmoe": 52,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 2048,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 170.448171,
+          "tg": 38.347732
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 166.553689,
+          "tg": 38.092062
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 165.449776,
+          "tg": 37.822171
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 159.925907,
+          "tg": 37.428307
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 156.660039,
+          "tg": 36.995319
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 153.810426,
+          "tg": 36.652137
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  },
+  "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf": {
+    "candidate_1": {
+      "config": {
+        "ngl": 41,
+        "ncmoe": 30,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "f16",
+        "v": "f16",
+        "batch": 2048,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 238.85502,
+          "tg": 39.967353
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 224.16664,
+          "tg": 39.312586
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 217.207287,
+          "tg": 38.806998
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 191.135683,
+          "tg": 14.301761
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 77.477638,
+          "tg": 11.388116
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 76.85594,
+          "tg": 9.956868
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    },
+    "candidate_2": {
+      "config": {
+        "ngl": 41,
+        "ncmoe": 30,
+        "threads": 12,
+        "affinity": "0,1,2,3,4,5,6,7,8,9,10,11",
+        "fa": "on",
+        "k": "q4_0",
+        "v": "q4_0",
+        "batch": 2048,
+        "ubatch": 512,
+        "kv_cpu": 0,
+        "load": "auto",
+        "device": "Vulkan0"
+      },
+      "series": [
+        {
+          "depth": 0,
+          "status": "ok",
+          "pp": 238.368265,
+          "tg": 40.031087
+        },
+        {
+          "depth": 4096,
+          "status": "ok",
+          "pp": 224.232922,
+          "tg": 39.094491
+        },
+        {
+          "depth": 8192,
+          "status": "ok",
+          "pp": 217.137058,
+          "tg": 38.521971
+        },
+        {
+          "depth": 16384,
+          "status": "ok",
+          "pp": 204.472864,
+          "tg": 37.28859
+        },
+        {
+          "depth": 24576,
+          "status": "ok",
+          "pp": 195.017064,
+          "tg": 36.067245
+        },
+        {
+          "depth": 31744,
+          "status": "ok",
+          "pp": 187.597757,
+          "tg": 18.801578
+        }
+      ],
+      "note": "Benchmark candidate only. Validate in llama-server at target context; quantized KV may affect quality."
+    }
+  }
+}

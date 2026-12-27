@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "created": "2026-12-26T08:07:31.747440+00:00",
+  "bench": "llama-bench",
+  "bench_version": "ggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = AMD Radeon RX 7600 (RADV NAVI33) (radv) | uma: 0 | rebar: 1 | fp16: dot2 | bf16: 0 | fp8: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat_m1\nload_backend: loaded Vulkan backend from libggml-vulkan.so\nload_backend: loaded CPU backend from libggml-cpu-alderlake.so\nversion: 1.2.0-dev (build 13368, commit 7b923e60af)\nbuilt with GNU 16.2.1 for Linux x86_64\n",
+  "devices": [
+    "Vulkan0"
+  ],
+  "available_vram": 7937875968,
+  "pcores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "ecores": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "physical": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "all_threads": 20,
+  "pthreads": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "settings": {
+    "profile": "full",
+    "screen_reps": 2,
+    "final_reps": 3,
+    "timeout": 1200,
+    "cooldown": 3,
+    "sample_interval": 1
+  },
+  "models": [
+    {
+      "id": "Gemma-4-26B-A4B-IT--gemma-4-26B-A4B-it-UD-Q4_K_M-f81890ad",
+      "bytes": 16947541728,
+      "blocks": 30,
+      "experts": 128,
+      "context": 262144,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 658,
+        "general.architecture": "gemma4",
+        "general.type": "model",
+        "general.name": "Gemma-4-26B-A4B-It",
+        "gemma4.block_count": 30,
+        "gemma4.context_length": 262144,
+        "gemma4.expert_count": 128,
+        "gemma4.expert_used_count": 8
+      },
+      "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
+    },
+    {
+      "id": "Gemma-4-26B-A4B-IT-QAT--gemma-4-26B-A4B-it-qat-UD-Q4_K_XL-a52a0aad",
+      "bytes": 14249047104,
+      "blocks": 30,
+      "experts": 128,
+      "context": 262144,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 658,
+        "general.architecture": "gemma4",
+        "general.type": "model",
+        "gemma4.block_count": 30,
+        "gemma4.context_length": 262144,
+        "gemma4.expert_count": 128,
+        "gemma4.expert_used_count": 8,
+        "general.name": "Gemma-4 26B-A4B IT (smart Q4_0, QAT-lossless)"
+      },
+      "file": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf"
+    },
+    {
+      "id": "Gemma-4-31B-IT--gemma-4-31B-it-Q4_K_M-c45309ae",
+      "bytes": 18323733440,
+      "blocks": 60,
+      "experts": 0,
+      "context": 262144,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 833,
+        "general.architecture": "gemma4",
+        "general.type": "model",
+        "general.name": "Gemma-4-31B-It",
+        "gemma4.block_count": 60,
+        "gemma4.context_length": 262144
+      },
+      "file": "gemma-4-31B-it-Q4_K_M.gguf"
+    },
+    {
+      "id": "Magistral-Small-1.2-24B--Magistral-Small-2509-Q4_K_M-c92e217b",
+      "bytes": 14334432256,
+      "blocks": 40,
+      "experts": 0,
+      "context": 40960,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 363,
+        "general.architecture": "llama",
+        "general.type": "model",
+        "general.name": "magistral-small-2509",
+        "llama.block_count": 40,
+        "llama.context_length": 40960
+      },
+      "file": "Magistral-Small-2509-Q4_K_M.gguf"
+    },
+    {
+      "id": "Mistral-Small-3.2-24B--Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M-f5b3a1f5",
+      "bytes": 14333922848,
+      "blocks": 40,
+      "experts": 0,
+      "context": 131072,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 363,
+        "general.architecture": "llama",
+        "general.type": "model",
+        "general.name": "Mistral-Small-3.2-24B-Instruct-2506",
+        "llama.block_count": 40,
+        "llama.context_length": 131072
+      },
+      "file": "Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf"
+    },
+    {
+      "id": "Nemotron-3-Nano-30B-A3B--Nemotron-3-Nano-30B-A3B-Q4_K_M-0a0b291b",
+      "bytes": 24574373664,
+      "blocks": 52,
+      "experts": 128,
+      "context": 1048576,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 401,
+        "general.architecture": "nemotron_h_moe",
+        "general.type": "model",
+        "general.name": "Nemotron-3-Nano-30B-A3B",
+        "nemotron_h_moe.block_count": 52,
+        "nemotron_h_moe.context_length": 1048576,
+        "nemotron_h_moe.expert_used_count": 6,
+        "nemotron_h_moe.expert_count": 128
+      },
+      "file": "Nemotron-3-Nano-30B-A3B-Q4_K_M.gguf"
+    },
+    {
+      "id": "Qwen3.6-35B-A3B--Qwen3.6-35B-A3B-UD-Q4_K_M-d41a0714",
+      "bytes": 22134528992,
+      "blocks": 40,
+      "experts": 256,
+      "context": 262144,
+      "meta": {
+        "gguf_version": 3,
+        "tensor_count": 733,
+        "general.architecture": "qwen35moe",
+        "general.type": "model",
+        "general.name": "Qwen3.6-35B-A3B",
+        "qwen35moe.block_count": 40,
+        "qwen35moe.context_length": 262144,
+        "qwen35moe.expert_count": 256,
+        "qwen35moe.expert_used_count": 8
+      },
+      "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
+    }
+  ],
+  "original_archive_sha256": "5b697b21ffece91c89ec907a58139e63cddc540aa0d7dd889acaef0b9d1799d8"
+}
