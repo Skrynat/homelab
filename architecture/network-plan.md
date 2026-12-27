@@ -48,7 +48,7 @@ Reserved for the Proxmox services hosted on the nodes.
 
 `192.168.50.100 - 192.168.50.239`
 
-The router remains the DHCP server. AdGuard Home provides DNS.
+The router remains the DHCP server. AdGuard Home provides DNS from within the vpn-gateway LXC.
 
 Dynamic client devices.
 

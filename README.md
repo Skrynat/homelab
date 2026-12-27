@@ -11,8 +11,9 @@ LAN / internet gateway (router, DHCP)
 │
 ├── ThinkCentre Tiny M910q — Proxmox VE
 │   ├── Debian LXC — Minecraft (normally stopped)
-│   ├── Debian LXC — network gateway (Tailscale)
-│   ├── AdGuard Home — internal DNS
+│   ├── Debian LXC — network gateway
+│   │   ├── Tailscale — management access / subnet routing
+│   │   └── AdGuard Home — internal DNS
 │   └── Debian VM — general services
 │       ├── Docker: Nginx private reverse proxy
 │       ├── Docker: CouchDB / Obsidian LiveSync
@@ -32,7 +33,7 @@ LAN / internet gateway (router, DHCP)
 | [Architecture](architecture/README.md) | Workload separation and network access design |
 | [Network plan](architecture/network-plan.md) | Address allocation, DNS and DHCP responsibilities |
 | [Gateway](services/vpn-gateway/README.md) | Tailscale subnet routing; separate service-access tailnet |
-| [AdGuard Home](services/vpn-gateway/dns.md) | Internal DNS resolution validated |
+| [AdGuard Home](services/vpn-gateway/dns.md) | Internal DNS in the gateway LXC; resolution validated |
 | [General services](services/general-services/README.md) | Debian VM and Docker workloads |
 | [Nginx reverse proxy](services/general-services/private-reverse-proxy/README.md) | Internal domain routing and authenticated backend response validated |
 | [Obsidian LiveSync](services/general-services/obsidian-livesync/README.md) | CouchDB integration; further sync/recovery validation planned |

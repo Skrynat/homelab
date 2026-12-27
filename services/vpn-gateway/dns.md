@@ -1,6 +1,6 @@
 # Internal DNS — AdGuard Home
 
-AdGuard Home provides DNS filtering and internal hostname resolution. The LAN router remains responsible for DHCP; the client pool is .100–.239. DNS is not a substitute for routing or access control.
+AdGuard Home runs inside the vpn-gateway Debian LXC alongside Tailscale and provides DNS filtering and internal hostname resolution. The LAN router remains responsible for DHCP; the client pool is .100–.239. DNS is not a substitute for routing or access control.
 
 ## Documented flow
 

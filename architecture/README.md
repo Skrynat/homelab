@@ -6,12 +6,11 @@ The ThinkCentre Tiny M910q runs Proxmox VE, isolating infrastructure and applica
 |---|---|---|
 | proxmox-01 | Physical host | Virtualization |
 | minecraft-server | Debian LXC | Modded Minecraft; normally stopped |
-| vpn-gateway | Debian LXC | Tailscale subnet routing / management access |
-| AdGuard Home | LXC service | Internal DNS at the documented gateway address |
+| vpn-gateway | Debian LXC | Tailscale subnet routing / management access and AdGuard Home internal DNS |
 | general-services | Debian VM | Docker, Nginx, CouchDB, Motion, separate service-access Tailscale node |
 | Workstation | Physical desktop | Linux experimentation and local model inference |
 
-The AdGuard DNS endpoint and gateway share the documented LAN address; the precise guest/service configuration has not been freshly inventoried.
+AdGuard Home runs inside the vpn-gateway LXC, alongside Tailscale. It is not a separate Proxmox guest.
 
 ## Access paths
 
