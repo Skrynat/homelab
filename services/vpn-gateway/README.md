@@ -1,6 +1,6 @@
 # VPN / Network Gateway
 
-A dedicated Debian LXC on Proxmox VE provides Tailscale management access. The existing guest name and repository directory are retained; a future rename to a more general gateway name is optional.
+A dedicated Debian LXC on Proxmox VE provides Tailscale management access and hosts AdGuard Home for internal DNS. The existing guest name and repository directory are retained; a future rename to a more general gateway name is optional.
 
 ## Roles and configuration
 
@@ -10,7 +10,7 @@ A dedicated Debian LXC on Proxmox VE provides Tailscale management access. The e
 | Management subnet | 192.168.50.0/24 |
 | Tailscale subnet routing | Previously configured |
 | Exit-node capability | Management gateway; not the application tailnet |
-| DNS | AdGuard Home endpoint at .61; see [DNS](dns.md) |
+| DNS | AdGuard Home running inside this LXC at .61; see [DNS](dns.md) |
 
 A second Tailscale node runs on the general-services Debian VM (.62), authenticated to a separate tailnet for application access. It is not intended to act as an exit node. IP forwarding was enabled during service-route work; exact current advertised and approved routes remain to be verified. Access rules were still permissive during initial setup; do not treat tailnet separation as proof of least-privilege access.
 
